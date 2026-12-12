@@ -1,0 +1,9 @@
+variable "rg"              { type = any }
+variable "vnet"            { type = any }
+variable "subnet"          { type = any }
+variable "peering"         { type = any }
+variable "pip"             { type = any }
+variable "nic"             { type = any }
+variable "nsg"             { type = any }
+variable"peering-02"       {type=any}
+variable "vm"              { type = any }
