@@ -1,0 +1,13 @@
+pool: chiiti
+trigger:
+- feature/*
+- main/*
+
+stages:
+- stage: plan
+  displayName: Plan
+  jobs:
+  - job: plan
+    displayName: Plan
+    steps:
+      - 
