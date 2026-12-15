@@ -1,46 +1,3 @@
-# pool: chitti
-# trigger:
-# - feature/*
-# - main/*
-
-# stages:
-# - stage: tf_install
-#   displayName: tf_install
-#   jobs:
-#   - job: tf_install
-#     displayName: tf_install
-#     steps:
-#     - task: TerraformInstaller@1
-#       inputs:
-#         terraformVersion: 'latest'
-
-# - stage: Terraform_init
-#   displayName: Terraform_init
-#   jobs:
-#   - job: Terraform_init
-#     displayName: Terraform_init
-#     steps:
-#     - task: TerraformTask@5
-#       inputs:
-#         provider: 'azurerm'
-#         command: 'init'
-#         workingDirectory: '$(System.DefaultWorkingDirectory)/vnet-peering/environment/dev'
-#         backendServiceArm: 'my-app-service-connection'
-#         backendAzureRmResourceGroupName: 'state-rg'
-#         backendAzureRmStorageAccountName: 'state-file001'
-#         backendAzureRmContainerName: 'state-file001'
-#         backendAzureRmKey: 'state-file'
-
-#   - job: Terraform_
-#     displayName: Terraform_Plan
-#     steps:
-#     - task: TerraformTask@5
-#       inputs:
-#         provider: 'azurerm'
-#         command: 'plan'
-#         workingDirectory: '$(System.DefaultWorkingDirectory)/vnet-peering/environment/dev'
-#         environmentServiceNameAzureRM: 'my-app-service-connection'
-
 
 pool: chitti
 
@@ -87,3 +44,33 @@ stages:
         environmentServiceNameAzureRM: 'my-app-service-connection'
 
 
+- stage: Terraform_Apply
+  condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
+  displayName: Terraform_Apply
+
+  jobs:
+  - job: Terraform_Apply
+    displayName: Terraform_Apply
+
+    steps:
+    # Terraform Init
+    - task: TerraformTask@5
+      displayName: Terraform Init
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/vnet-peering/environment/dev'
+        backendServiceArm: 'my-app-service-connection'
+        backendAzureRmResourceGroupName: 'state-rg'
+        backendAzureRmStorageAccountName: 'statestorage0001'
+        backendAzureRmContainerName: 'state-file001'
+        backendAzureRmKey: 'state-file'
+
+    # Terraform Plan
+    - task: TerraformTask@5
+      displayName: Terraform Plan
+      inputs:
+        provider: 'azurerm'
+        command: 'apply'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/vnet-peering/environment/dev'
+        environmentServiceNameAzureRM: 'my-app-service-connection'
