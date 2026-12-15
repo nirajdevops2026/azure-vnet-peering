@@ -1,3 +1,12 @@
+module "rg" {
+  source = "../modules/resource_group"
+  rg = var.rg
+}
+
+module "vnet" {
+  source = "../modules/virtual_network"
+  vnet = var.vnet
+}
 
 module "pip" {
   source = "../modules/public_ip"
