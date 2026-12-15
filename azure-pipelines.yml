@@ -4,11 +4,11 @@ trigger:
 - main/*
 
 stages:
-- stage: tf_instal
-  displayName: tf_instal
+- stage: tf_install
+  displayName: tf_install
   jobs:
-  - job: tf_instal
-    displayName: tf_instal
+  - job: tf_install
+    displayName: tf_install
     steps:
     - task: TerraformInstaller@1
       inputs:
@@ -31,10 +31,7 @@ stages:
         backendAzureRmContainerName: 'state-file001'
         backendAzureRmKey: 'state-file'
 
-- stage: Terraform_plan
-  displayName: Terraform_Plan
-  jobs:
-  - job: Terraform_plan
+  - job: Terraform_
     displayName: Terraform_Plan
     steps:
     - task: TerraformTask@5
@@ -43,4 +40,5 @@ stages:
         command: 'plan'
         workingDirectory: '$(System.DefaultWorkingDirectory)/vnet-peering/environment/dev'
         environmentServiceNameAzureRM: 'my-app-service-connection'
+
 
