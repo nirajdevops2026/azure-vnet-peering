@@ -46,14 +46,19 @@ stages:
 
 - stage: Terraform_Apply
   condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
-  displayName: Terraform_Apply
-
+  displayName: Apply
   jobs:
+  - job: approval
+    displayName: Approval
+    pool: server
+    steps:
+    - task: ManualValidation@1
+      inputs:
+        notifyUsers: 'priya@priya.com'
   - job: Terraform_Apply
     displayName: Terraform_Apply
-
     steps:
-    # Terraform Init
+
     - task: TerraformTask@5
       displayName: Terraform Init
       inputs:
@@ -66,7 +71,6 @@ stages:
         backendAzureRmContainerName: 'state-file001'
         backendAzureRmKey: 'state-file'
 
-    # Terraform Plan
     - task: TerraformTask@5
       displayName: Terraform Plan
       inputs:
