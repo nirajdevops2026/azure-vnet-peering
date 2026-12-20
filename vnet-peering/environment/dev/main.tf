@@ -14,11 +14,11 @@ module "subnet" {
   depends_on = [ module.rg, module.vnet ]
 }
 
-module "pip" {
-  source = "../modules/public_ip"
-  pip = var.pip
-  depends_on = [ module.rg ]
-}
+# module "pip" {
+#   source = "../modules/public_ip"
+#   pip = var.pip
+#   depends_on = [ module.rg ]
+# }
 
 module "nic" {
   source = "../modules/nic"
